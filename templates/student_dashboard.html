@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - Student Result System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt"></i> Student Dashboard</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Student Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+                        <p><strong>Full Name:</strong> {{ student.full_name }}</p>
+                        <p><strong>Course/Department:</strong> {{ student.class_name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        {% if student.date_of_birth %}
+                        <p><strong>Date of Birth:</strong> {{ student.date_of_birth.strftime('%Y-%m-%d') }}</p>
+                        {% endif %}
+                        {% if student.phone %}
+                        <p><strong>Phone:</strong> {{ student.phone }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h4>{{ results|length }}</h4>
+                <p class="mb-0">Subjects with Results</p>
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <a href="{{ url_for('view_results') }}" class="btn btn-success w-100">
+                    <i class="fas fa-eye"></i> View All Results
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Recent Results</h5>
+            </div>
+            <div class="card-body">
+                {% if results %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                                <th>Semester</th>
+                                <th>Academic Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results[:5] %}
+                            <tr>
+                                <td>{{ result.subject.subject_name }}</td>
+                                <td>{{ result.marks }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if result.grade in ['A+', 'A', 'B'] else 'warning' if result.grade in ['C', 'D'] else 'danger' }}">
+                                        {{ result.grade }}
+                                    </span>
+                                </td>
+                                <td>{{ result.semester }}</td>
+                                <td>{{ result.academic_year }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No results found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
